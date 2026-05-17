@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD utilisateurs</title>
+</head>
+<body>
+    <h1>Gestion des utilisateurs</h1>
+     
+    <h2>Ajouter des utilisateurs</h2>
+    <form action="/create" method="post">
+        <input type="text" name="nom" placeholder="Nom" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="number" name="age" placeholder="Age" required>
+        <button type="submit class= btn btn-add">Ajouter</button>
+    </form>
+
+    <h2>Liste des utilisateurs</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Nom</th><th>email</th><th>age</th><th>Action</th>
+        </tr>
+        {% for user in utilisateurs %}
+        <tr>
+            <td>{{user.id}}</td>
+            <td>{{user.nom}}</td>
+            <td>{{user.email}}</td>
+            <td>{{user.age}}</td>
+            <td>
+                <a href="/edit{{user.id}}">
+                    <button class="btn btn-edit">MODIFIER</button>
+                </a>
+                <a href="/delete/{{user.id}}">
+                    <button class="btn btn-delete">SUPPRIMER</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
